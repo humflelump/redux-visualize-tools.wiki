@@ -6,7 +6,7 @@ yarn add redux-visualize-tools
 ```
 
 # Getting Started
-First, add a button that will launch the dev-tools. 
+First, add a button that will launch the dev-tools. Launching can also be done programmatically.
 ```javascript
 import { windowManager } from "redux-visualize-tools";
 
