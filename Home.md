@@ -73,9 +73,9 @@ export { graph };
 // A No-op version of the library
 export const graph = {
   add: f => f,
-  enhance: f => f.
+  enhance: f => f,
 };
 ```
 
-This requires manually editing this file before you make a build which isn't ideal. This can also be achieved with a build script, a conditional import, and, in the future, a chrome extension can inject this library.
+This requires manually editing this file before you make a build which isn't ideal. This can also be achieved automatically with a build script, a conditional import, or, in the future, a chrome extension.
 
