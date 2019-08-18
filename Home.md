@@ -55,3 +55,25 @@ const mapState = state => ({
 
 export default graph.add(connect)(mapState, null)(MyComponent);
 ```
+
+# Only Use in Development
+The problem with the above code is that it is importing the library in production which will result in a large bundle. To avoid this, we need to set up a file that that only exports the dev-tool in production.
+
+```
+/* Use this code if in development */
+
+import { graph, windowManager } from redux-visualize-tools;
+windowManager.appendIcon(() => {
+  windowManager.autoReloadDevToolsUntilClosed();
+});
+export { graph };
+
+/* Use this code in production */
+
+// A No-op version of the library
+export const graph = {
+  add: f => f,
+  enhance: f => f.
+};
+```
+
