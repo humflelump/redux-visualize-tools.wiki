@@ -77,3 +77,5 @@ export const graph = {
 };
 ```
 
+This requires manually editing this file before you make a build which isn't ideal. This can also be achieved with a build script, a conditional import, and, in the future, a chrome extension can inject this library.
+
