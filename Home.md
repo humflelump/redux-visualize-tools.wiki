@@ -32,7 +32,7 @@ import { createStore } from "redux";
 export const store = graph.enhance(createStore)(reducer);
 ```
 
-Finally add nodes to the dependency graph by enhancing functions, react components, reselect selectors, and react-redux connected components.
+Finally add nodes to the dependency graph by enhancing functions, react components, reselect selectors, and react-redux connected components. In the example below, 3 nodes are added to the dependency graph; 1 component, 1 selector, and 1 state variable.
 
 ```javascript
 import React from "react";
