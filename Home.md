@@ -111,3 +111,5 @@ Will force the dev-tools to stop reloading.
 ### windowManager.appendIcon(callback?: () => void, buttonText?: string, cssText?: string): HTMLElement
 A convenience function for placing a button on the screen. By default it places a button on the bottom right of the screen. When clicked, your callback is called. If no callback is passed in, it will open a new window.
 
+# How It Works
+Several methods are used to create the dependency graph at runtime. The basic idea is that it monitors the call stack to determine what the dependency graph is. To track when functions access state variables, the entire state tree is converted into a giant listener using Object.defineProperty. In the case of Immutable.js objects, it hacks into the prototype chain to the same effect. For react components, the dependency graph is obtained using React's context API.
