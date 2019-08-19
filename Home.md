@@ -79,3 +79,22 @@ export const graph = {
 
 This requires manually editing this file before you make a build which isn't ideal. This can also be achieved automatically with a build script, a conditional import, or, in the future, a chrome extension.
 
+# API
+
+### graph.enhance(createStore: Function): Function
+
+This enhances redux's createStore to enable core dev-tool functionality. This allows logging all actions, time travel debugging, and viewing the state.
+
+### graph.add(func: Function, metadata?: object): Function
+
+When applied to a function, it adds that function as node in the dependency graph. It can be applied to:
+1. Vanilla functions
+2. Vanilla React components
+3. Connected components by passing in react-redux's "connect" function. You can also enhance the connect function once and just import it where it is used.
+4. Selectors by passing in reselect's "createSelector". You can also enhance the createSelector function once and just import it where it is used.
+5. Async selectors from async-selector.
+
+The second parameter is any metadata you wish to attach to the node. It contains 3 optional values.
+1. "name" - This is name of the node. This is important because it allows you to search for nodes in the dev-tools and to uniquely identify a node. If not passed in, the name will try to be inferred based on the name of the function passed in. For example, if you pass in a named function into createSelector, that function name will be the name of the node.
+2. "file" - The file where the code came from. Webpack can give you access to the "__filename" variable.
+3. "description" - Any other documentation about the node you wish to provide.
