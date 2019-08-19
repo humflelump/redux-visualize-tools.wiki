@@ -59,7 +59,7 @@ export default graph.add(connect)(mapState, null)(MyComponent);
 # Only Use in Development
 The problem with the above code is that it is importing the library in production which will result in a large bundle. To avoid this, we need to set up a file that that only exports the dev-tool in production.
 
-```
+```javascript
 /* Use this code if in development */
 
 import { graph, windowManager } from redux-visualize-tools;
