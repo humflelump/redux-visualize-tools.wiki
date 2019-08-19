@@ -62,7 +62,7 @@ The problem with the above code is that it is importing the library in productio
 ```javascript
 /* Use this code if in development */
 
-import { graph, windowManager } from redux-visualize-tools;
+import { graph, windowManager } from "redux-visualize-tools";
 windowManager.appendIcon(() => {
   windowManager.autoReloadDevToolsUntilClosed();
 });
@@ -70,7 +70,7 @@ export { graph };
 
 /* Use this code in production */
 
-// A No-op version of the library
+// This graph does nothing
 export const graph = {
   add: f => f,
   enhance: f => f,
