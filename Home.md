@@ -98,3 +98,16 @@ The second parameter is any metadata you wish to attach to the node. It contains
 1. "name" - This is name of the node. This is important because it allows you to search for nodes in the dev-tools and to uniquely identify a node. If not passed in, the name will try to be inferred based on the name of the function passed in. For example, if you pass in a named function into createSelector, that function name will be the name of the node.
 2. "file" - The file where the code came from. Webpack can give you access to the "__filename" variable.
 3. "description" - Any other documentation about the node you wish to provide.
+
+### windowManager.openWindow(options?: string): window
+This is the basic way of opening up a new dev-tool window. You may need to enable popups for this to work. You can pass in options which will be passed into the window.open() method. This way you can control things like the width and height of the dev-tools. It returns the child window.
+
+### windowManager.autoReloadDevToolsUntilClosed(options?: string): window
+Will open a window but will also automatically reload the window when the parent app updates or refreshes. It will keep reloading until you close the dev-tools. It returns the child window.
+
+### windowManager.forceClearAutoload(): void
+Will force the dev-tools to stop reloading.
+
+### windowManager.appendIcon(callback?: () => void, buttonText?: string, cssText?: string): HTMLElement
+A convenience function for placing a button on the screen. By default it places a button on the bottom right of the screen. When clicked, your callback is called. If no callback is passed in, it will open a new window.
+
